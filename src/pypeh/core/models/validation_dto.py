@@ -405,7 +405,13 @@ class ValidationDesign(BaseModel):
         return [
             cls(
                 name=name,
-                error_level=ValidationErrorLevel.ERROR,
+                # TEMPORARY (RMAPARC-773): min/max bounds are reported as
+                # warnings until they are configured as ValidationDesigns.
+                error_level=(
+                    ValidationErrorLevel.WARNING
+                    if name in ("min", "max")
+                    else ValidationErrorLevel.ERROR
+                ),
                 expression=expression,
             )
             for name, expression in name_expression_list
@@ -460,7 +466,9 @@ class ValidationDesign(BaseModel):
         return [
             cls(
                 name=name,
-                error_level=ValidationErrorLevel.ERROR,
+                # TEMPORARY (RMAPARC-773): min/max bounds are reported as
+                # warnings until they are configured as ValidationDesigns.
+                error_level=ValidationErrorLevel.WARNING,
                 expression=expression,
             )
             for name, expression in name_expression_list
