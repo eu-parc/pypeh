@@ -60,6 +60,30 @@ class TestValidationDesignFromBounds:
         assert validations[0].expression.arg_values == [1]
         assert validations[1].expression.command == "is_less_than_or_equal_to"
         assert validations[1].expression.arg_values == [9]
+        assert all(
+            vd.error_level == ValidationErrorLevel.WARNING
+            for vd in validations
+        )
+
+    def test_list_from_metadata_reports_min_max_as_warning(self):
+        metadata = [
+            DummyMetadata(field="min", value="1"),
+            DummyMetadata(field="max", value="9"),
+            DummyMetadata(field="is_equal_to", value="5"),
+        ]
+
+        validations = ValidationDesign.list_from_metadata(
+            metadata=metadata,
+            type_annotations={"D": {"x": ObservablePropertyValueType.FLOAT}},
+            dataset_label="D",
+        )
+
+        levels = {vd.name: vd.error_level for vd in validations}
+        assert levels == {
+            "min": ValidationErrorLevel.WARNING,
+            "max": ValidationErrorLevel.WARNING,
+            "is_equal_to": ValidationErrorLevel.ERROR,
+        }
 
     def test_list_from_metadata_respects_skip_fields(self):
         metadata = [

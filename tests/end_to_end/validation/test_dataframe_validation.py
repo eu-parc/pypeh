@@ -388,16 +388,23 @@ class TestRoundTripDataset:
             )
             assert validation_report is not None
             assert isinstance(validation_report, ValidationErrorReport)
-            if dataset_label == "SAMPLETIMEPOINT_BWB":
-                assert (
-                    validation_report.error_counts[ValidationErrorLevel.ERROR]
-                    == 13
-                )  # from automatic significantdecimals enforcement
-            else:
-                assert (
-                    validation_report.error_counts[ValidationErrorLevel.ERROR]
-                    >= 1
-                )
+            # min/max bound violations are reported as WARNING (RMAPARC-773)
+            expected_counts = {
+                "SAMPLE": (1, 0),
+                "SUBJECTUNIQUE": (1, 1),
+                "SUBJECTTIMEPOINT": (1, 5),
+                # errors from automatic significantdecimals enforcement
+                "SAMPLETIMEPOINT_BWB": (0, 13),
+            }
+            expected_warnings, expected_errors = expected_counts[dataset_label]
+            assert (
+                validation_report.error_counts[ValidationErrorLevel.WARNING]
+                == expected_warnings
+            )
+            assert (
+                validation_report.error_counts[ValidationErrorLevel.ERROR]
+                == expected_errors
+            )
             assert (
                 validation_report.error_counts[ValidationErrorLevel.FATAL] == 0
             )

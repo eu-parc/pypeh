@@ -401,7 +401,9 @@ class TestBasicValidationConfig:
                 assert any(p.search(message) for p in compiled), (
                     f"Unexpected error message: {message}"
                 )
-        assert ret.error_counts[ValidationErrorLevel.ERROR] == 2
+        assert ret.error_counts[ValidationErrorLevel.ERROR] == 1
+        # min bound violation is reported as WARNING (RMAPARC-773)
+        assert ret.error_counts[ValidationErrorLevel.WARNING] == 1
 
     def test_allow_incomplete_reports_invalid_numeric_value(self, get_cache):
         dataops_adapter_class = ValidationInterface.get_default_adapter_class()
