@@ -299,7 +299,9 @@ class TestBasicValidationConfig:
             allow_incomplete=allow_incomplete,
         )
         assert isinstance(ret, ValidationErrorReport)
-        assert ret.error_counts[ValidationErrorLevel.ERROR] == 1
+        # missing values in a required column are reported as WARNING
+        assert ret.error_counts[ValidationErrorLevel.ERROR] == 0
+        assert ret.error_counts[ValidationErrorLevel.WARNING] == 1
 
     def test_allow_incomplete_with_mixed_column(self, get_cache):
         dataops_adapter_class = ValidationInterface.get_default_adapter_class()

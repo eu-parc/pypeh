@@ -391,8 +391,10 @@ class TestRoundTripDataset:
             # min/max bound violations are reported as WARNING (RMAPARC-773)
             expected_counts = {
                 "SAMPLE": (1, 0),
-                "SUBJECTUNIQUE": (1, 1),
-                "SUBJECTTIMEPOINT": (1, 5),
+                # includes a "Not Nullable" missing value, reported as WARNING
+                "SUBJECTUNIQUE": (2, 0),
+                # includes "Not Nullable" missing values reported as WARNING
+                "SUBJECTTIMEPOINT": (3, 3),
                 # errors from automatic significantdecimals enforcement
                 "SAMPLETIMEPOINT_BWB": (0, 13),
             }
