@@ -528,8 +528,9 @@ class TestValidation(abc.ABC):
                     "total_errors": 2,
                     "errors_counts": {
                         ValidationErrorLevel.INFO: 0,
-                        ValidationErrorLevel.WARNING: 0,
-                        ValidationErrorLevel.ERROR: 2,
+                        # missing value in a required column is reported as a warning
+                        ValidationErrorLevel.WARNING: 1,
+                        ValidationErrorLevel.ERROR: 1,
                         ValidationErrorLevel.FATAL: 0,
                     },
                 },

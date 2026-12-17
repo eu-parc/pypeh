@@ -1,6 +1,6 @@
 [project]
 name = "pypeh"
-version = "0.12.0"
+version = "0.12.1"
 description = "A modular project with a core library and multiple adapters"
 authors = [{ name = "VITO Health DMT" }]
 # Keep in sync with [tool.ruff] target-version and the CI matrix in
@@ -20,7 +20,7 @@ dependencies = [
 core = []
 rocrate-adapter = ["rocrate"]
 dataframe-adapter = [
-    "peh-dataguard>=0.7.0,<1.0",
+    "peh-dataguard>=0.7.1,<1.0",
     "polars",
     "pyarrow",
     "fastexcel",
@@ -38,7 +38,7 @@ test-core = [
     "pytest>=9.2.0,<10",
 ]
 test-dataframe = [
-    "peh-dataguard>=0.7.0,<1.0",
+    "peh-dataguard>=0.7.1,<1.0",
     "polars",
     "pyarrow",
     "fastexcel",

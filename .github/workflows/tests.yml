@@ -38,19 +38,11 @@ jobs:
         python-version: ${{ matrix.python-version }}
         
     - name: Install uv
-      run: |
-        curl -LsSf https://astral.sh/uv/install.sh | sh
-        export PATH="$HOME/.cargo/bin:$PATH"
-        echo "$HOME/.cargo/bin" >> $GITHUB_PATH
-      shell: bash
-    
-    - name: Create and activate virtual environment
-      run: |
-        uv venv
-        echo "VIRTUAL_ENV=$PWD/.venv" >> $GITHUB_ENV
-        echo "$PWD/.venv/bin" >> $GITHUB_PATH
-      shell: bash
-
+      uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      with:
+        activate-environment: true
+        enable-cache: false
+        
     - name: Run all tests
       run: |
         if [[ "$RUNNER_OS" == "Windows" ]]; then
