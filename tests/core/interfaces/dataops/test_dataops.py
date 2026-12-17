@@ -528,8 +528,8 @@ class TestValidation(abc.ABC):
                     "total_errors": 2,
                     "errors_counts": {
                         ValidationErrorLevel.INFO: 0,
-                        ValidationErrorLevel.WARNING: 0,
-                        ValidationErrorLevel.ERROR: 2,
+                        ValidationErrorLevel.WARNING: 1, # null in non-nullable col2, downgraded so user uploads can proceed
+                        ValidationErrorLevel.ERROR: 1, # col1 value3 fails is_in
                         ValidationErrorLevel.FATAL: 0,
                     },
                 },
