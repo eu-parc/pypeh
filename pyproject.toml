@@ -9,7 +9,7 @@ requires-python = ">=3.11, <4.0.0"
 readme = "README.md"
 license = "MIT"
 dependencies = [
-    "linkml-runtime>=1.12.1",
+    "linkml-runtime>=1.12.2",
     "peh-model>=0.7.3,<0.8.0",
     "pydantic-settings",
     "fsspec",
@@ -55,7 +55,7 @@ docs = [
 ]
 dev = [
     # Pinned: `make format` / `make format-diff` run this exact ruff version.
-    "ruff>=0.17.6,<0.18",
+    "ruff>=0.17.8,<0.18",
     "pytest-cov>=7.1.0",
 ]
 
